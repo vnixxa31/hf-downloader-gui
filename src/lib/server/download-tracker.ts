@@ -16,36 +16,6 @@ export interface TrackedDownload {
 	quantizations: string[];
 }
 
-let tableReady = false;
-
-async function ensureDownloadedFileTable(): Promise<void> {
-	if (tableReady) {
-		return;
-	}
-
-	const db = getDb();
-
-	await db.run(sql`
-		CREATE TABLE IF NOT EXISTS downloaded_file (
-			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			repo_id TEXT NOT NULL,
-			file_path TEXT NOT NULL,
-			local_path TEXT NOT NULL,
-			size_bytes INTEGER,
-			etag TEXT,
-			commit_hash TEXT,
-			first_downloaded_at TEXT NOT NULL,
-			last_downloaded_at TEXT NOT NULL,
-			download_count INTEGER NOT NULL DEFAULT 1
-		)
-	`);
-	await db.run(
-		sql`CREATE UNIQUE INDEX IF NOT EXISTS downloaded_file_repo_file_unique ON downloaded_file (repo_id, file_path)`
-	);
-
-	tableReady = true;
-}
-
 export async function recordDownload(params: {
 	repoId: string;
 	filePath: string;
@@ -55,7 +25,6 @@ export async function recordDownload(params: {
 	commitHash: string | null;
 }): Promise<void> {
 	const db = getDb();
-	await ensureDownloadedFileTable();
 
 	const now = new Date().toISOString();
 	await db
@@ -86,7 +55,6 @@ export async function recordDownload(params: {
 
 export async function listTrackedDownloads(): Promise<TrackedDownload[]> {
 	const db = getDb();
-	await ensureDownloadedFileTable();
 
 	const rows = await db
 		.select()
