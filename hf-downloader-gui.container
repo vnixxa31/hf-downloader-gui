@@ -1,0 +1,21 @@
+[Unit]
+Description=HF Downloader GUI
+After=network-online.target
+
+[Container]
+Image=ghcr.io/vnixxa31/hf-downloader-gui:latest
+ContainerName=hf-downloader-gui
+
+User=%U:%G
+PublishPort=3000:3000
+
+Volume=/mnt/tank/appdata/hf-downloader-gui:/data:Z
+Volume=/mnt/tank/aimodels/hf-downloader-gui:/downloads:Z
+
+Environment=NODE_ENV=production
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
