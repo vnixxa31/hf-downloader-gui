@@ -3,8 +3,9 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { downloadFile, fileDownloadInfo, modelInfo, type RepoId } from '@huggingface/hub';
 import { recordDownload } from '$lib/server/download-tracker';
+import { env } from '$env/dynamic/private';
 
-const DOWNLOAD_ROOT = path.resolve('downloads');
+const DOWNLOAD_ROOT = path.resolve(env.DOWNLOADS_DIR?.trim() || 'downloads');
 void mkdir(DOWNLOAD_ROOT, { recursive: true });
 
 export type DownloadTaskStatus = 'queued' | 'downloading' | 'completed' | 'failed';

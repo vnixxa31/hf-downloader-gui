@@ -7,12 +7,16 @@ Image=ghcr.io/vnixxa31/hf-downloader-gui:latest
 ContainerName=hf-downloader-gui
 
 User=%U:%G
+UserNS=keep-id
+
 PublishPort=3000:3000
 
 Volume=/mnt/tank/appdata/hf-downloader-gui:/data:Z
 Volume=/mnt/tank/aimodels/hf-downloader-gui:/downloads:Z
 
 Environment=NODE_ENV=production
+Environment=DATA_DIR=/data
+Environment=DOWNLOADS_DIR=/downloads
 
 [Service]
 Restart=on-failure

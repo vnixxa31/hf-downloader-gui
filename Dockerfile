@@ -56,6 +56,11 @@ FROM base as final
 
 # Use production node environment by default.
 ENV NODE_ENV production
+ENV DATA_DIR /data
+ENV DOWNLOADS_DIR /downloads
+
+# Ensure runtime directories exist before dropping privileges.
+RUN mkdir -p /data /downloads && chown -R node:node /data /downloads
 
 # Run the application as a non-root user.
 USER node
