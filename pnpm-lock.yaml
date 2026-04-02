@@ -11,10 +11,13 @@ importers:
       '@huggingface/hub':
         specifier: ^2.11.0
         version: 2.11.0
-    devDependencies:
       '@libsql/client':
         specifier: ^0.17.0
         version: 0.17.2
+      drizzle-orm:
+        specifier: ^0.45.1
+        version: 0.45.2(@libsql/client@0.17.2)
+    devDependencies:
       '@sveltejs/adapter-node':
         specifier: ^5.5.2
         version: 5.5.4(@sveltejs/kit@2.55.0(@sveltejs/vite-plugin-svelte@6.2.4(svelte@5.55.1)(vite@7.3.1(@types/node@24.12.0)(jiti@2.6.1)(lightningcss@1.32.0)(tsx@4.21.0)))(svelte@5.55.1)(typescript@5.9.3)(vite@7.3.1(@types/node@24.12.0)(jiti@2.6.1)(lightningcss@1.32.0)(tsx@4.21.0)))
@@ -36,9 +39,6 @@ importers:
       drizzle-kit:
         specifier: ^0.31.8
         version: 0.31.10
-      drizzle-orm:
-        specifier: ^0.45.1
-        version: 0.45.2(@libsql/client@0.17.2)
       eslint-plugin-svelte:
         specifier: ^3.16.0
         version: 3.16.0(eslint@10.1.0(jiti@2.6.1))(svelte@5.55.1)
